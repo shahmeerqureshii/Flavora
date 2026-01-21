@@ -16,8 +16,8 @@ const OrderSection = () => {
     },
     {
       icon: CreditCard,
-      title: "2. Pay 50% Advance",
-      description: "Transfer 50% advance payment to our Meezan Bank account",
+      title: "2. 100% Advance Payment Required",
+      description: "Transfer 100% advance payment to finalize your order",
     },
     {
       icon: CheckCircle,
@@ -73,7 +73,7 @@ const OrderSection = () => {
                   Payment Details
                 </h3>
                 <p className="text-muted-foreground">
-                  50% Advance Payment Required
+                  100% Advance Payment Required to confirm your order
                 </p>
               </div>
             </div>
