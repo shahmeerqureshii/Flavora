@@ -2,8 +2,11 @@ import { Phone, Instagram } from "lucide-react";
 import flavoraChefLogo from "@/assets/flavora-chef-logo.png";
 
 const Footer = () => {
+  const disableImageActions = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+  };
   return (
-    <footer id="contact" className="py-16 bg-card border-t border-border">
+    <footer id="contact" className="py-16 bg-card border-t border-border select-none">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
@@ -12,6 +15,8 @@ const Footer = () => {
               src={flavoraChefLogo}
               alt="Flavora"
               className="h-28 w-auto mx-auto md:mx-0 mb-4"
+              onContextMenu={disableImageActions}
+              onDragStart={disableImageActions}
             />
             <p className="text-muted-foreground text-sm">
               Authentic Pakistani cuisine made with love and traditional recipes.
@@ -68,13 +73,13 @@ const Footer = () => {
                 <span>0320-8274624</span>
               </a>
               <a
-                href="https://instagram.com/flavora.taste"
+                href="https://instagram.com/flavora_foods"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center md:justify-end gap-3 text-muted-foreground hover:text-primary transition-colors"
               >
                 <Instagram className="w-5 h-5" />
-                <span>@flavora.taste</span>
+                <span>@flavora_foods</span>
               </a>
             </div>
           </div>
@@ -89,6 +94,7 @@ const Footer = () => {
       </div>
     </footer>
   );
+  
 };
 
 export default Footer;

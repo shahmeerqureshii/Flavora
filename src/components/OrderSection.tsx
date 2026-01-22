@@ -1,7 +1,8 @@
-import { Phone, CreditCard, MessageCircle, CheckCircle } from "lucide-react";
+import { Phone, CreditCard, MessageCircle, CheckCircle, Check, Copy } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { Button } from "./ui/button";
 import meezanLogo from "@/assets/meezan-bank.png";
+import { useState } from "react";
 
 const OrderSection = () => {
   const handleWhatsApp = () => {
@@ -26,8 +27,22 @@ const OrderSection = () => {
     },
   ];
 
+  const [copied, setCopied] = useState(false);
+  const accountNumber = "15010103506827";
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      setCopied(true);
+      // Reset the "copied" icon back to the "copy" icon after 2 seconds
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy!", err);
+    }
+  };
+
   return (
-    <section id="order" className="py-20 bg-background">
+    <section id="order" className="py-20 bg-background select-none">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -38,6 +53,9 @@ const OrderSection = () => {
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Order your favorite dishes in just a few simple steps via WhatsApp
+          </p>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            *Delivery charges apply
           </p>
         </div>
 
@@ -80,19 +98,30 @@ const OrderSection = () => {
 
             <div className="bg-secondary/50 rounded-xl p-6 mb-6">
               <div className="grid gap-4">
-                <div className="flex justify-between items-center py-2 border-b border-border/50">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 gap-1">
                   <span className="text-muted-foreground">Bank Name</span>
                   <span className="text-foreground font-semibold">Meezan Bank</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-border/50">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 gap-1">
                   <span className="text-muted-foreground">Account Title</span>
                   <span className="text-foreground font-semibold">Sohail Ahmed Qureishi</span>
                 </div>
-                <div className="flex justify-between items-center py-2">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 gap-1">
                   <span className="text-muted-foreground">Account Number</span>
-                  <span className="text-primary font-bold text-lg">
-                    15010103506827
-                  </span>
+                  <div
+                    onClick={handleCopy}
+                    className="flex items-center gap-2 cursor-pointer group"
+                    title="Click to copy"
+                  >
+                    <span className="text-primary font-bold text-lg group-hover:underline">
+                      {accountNumber}
+                    </span>
+                    {copied ? (
+                      <Check className="w-4 h-4 text-green-500" />
+                    ) : (
+                      <Copy className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -108,7 +137,7 @@ const OrderSection = () => {
                 className="w-full sm:w-auto"
               >
                 <Phone className="w-5 h-5" />
-                Order on WhatsApp: 0320-8274624
+                Place Your Order Now!
               </Button>
             </div>
           </div>

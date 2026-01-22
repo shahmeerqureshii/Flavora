@@ -5,7 +5,6 @@ import flavoraChefLogo from "@/assets/flavora-chef-logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   const navItems = [
     { label: "Home", href: "#home" },
     { label: "Menu", href: "#menu" },
@@ -13,13 +12,17 @@ const Header = () => {
     { label: "How to Order", href: "#order" },
     { label: "Contact", href: "#contact" },
   ];
-
+  
   const handleInstagram = () => {
-    window.open("https://instagram.com/flavora.taste", "_blank");
+    window.open("https://instagram.com/flavora_foods", "_blank");
+  };
+
+  const disableImageActions = (e: React.SyntheticEvent) => {
+    e.preventDefault();
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border select-none">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -28,6 +31,8 @@ const Header = () => {
               src={flavoraChefLogo}
               alt="Flavora"
               className="h-16 w-auto object-contain"
+              onContextMenu={disableImageActions}
+              onDragStart={disableImageActions}
             />
           </a>
 
@@ -45,7 +50,7 @@ const Header = () => {
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4" onContextMenu={disableImageActions} onDragStart={disableImageActions}>
             <Button variant="gold" onClick={handleInstagram}>
               <Instagram className="w-4 h-4" />
               Follow Us
@@ -75,6 +80,7 @@ const Header = () => {
                   {item.label}
                 </a>
               ))}
+
               <Button variant="gold" onClick={handleInstagram} className="mt-4">
                 <Instagram className="w-4 h-4" />
                 Follow on Instagram

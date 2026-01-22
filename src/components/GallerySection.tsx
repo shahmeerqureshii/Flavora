@@ -5,8 +5,11 @@ import chickenBiryani from "@/assets/dishes/chicken-biryani.jpg";
 import muttonKarahi from "@/assets/dishes/mutton-karahi.jpg";
 import beefNihari from "@/assets/dishes/beef-nihari.jpg";
 import alooParatha from "@/assets/dishes/aloo-paratha.jpg";
-import frozenSamosa from "@/assets/dishes/frozen-samosa & roll.jpg";
-import gajarHalwa from "@/assets/dishes/gajar-halwa.jpg";
+import frozenSamosa from "@/assets/dishes/frozen-samosa.jpeg";
+import frozenRoll from "@/assets/dishes/frozen-spring-roll.jpeg";
+import gajarHalwa from "@/assets/dishes/gajar-halwa.jpeg";
+import lasagna from "@/assets/dishes/lasagna.jpeg";
+import shamikabab from "@/assets/dishes/shami-kabab.jpg";
 
 interface GalleryImage {
   src: string;
@@ -18,10 +21,13 @@ interface GalleryImage {
 const galleryImages: GalleryImage[] = [
   { src: chickenBiryani, title: "Chicken Biryani", category: "Chicken", description: "Aromatic rice with tender chicken pieces" },
   { src: muttonKarahi, title: "Mutton Karahi", category: "Mutton", description: "Spicy mutton curry in traditional karahi" },
+  { src: lasagna, title: "Lasagna", category: "Beef & Chicken", description: "Hearty beef and chicken lasagna in a traditional aluminum foil container" },
   { src: beefNihari, title: "Beef Nihari", category: "Beef", description: "Slow-cooked beef stew with rich gravy" },
   { src: alooParatha, title: "Aloo Paratha", category: "Paratha", description: "Crispy stuffed potato flatbread" },
-  { src: frozenSamosa, title: "Samosa & Spring Rolls", category: "Frozen", description: "Crispy fried appetizers" },
+  { src: frozenSamosa, title: "Samosa", category: "Frozen", description: "Crispy fried appetizers" },
+  { src: frozenRoll, title: "Spring Rolls", category: "Frozen", description: "Crispy fried appetizers" },
   { src: gajarHalwa, title: "Gajar Halwa", category: "Halwa", description: "Sweet carrot pudding with nuts" },
+  { src: shamikabab, title: "Shami Kabab", category: "Beef & Chicken", description: "Spicy beef and chicken kababs" },
 ];
 
 const GallerySection = () => {
@@ -57,9 +63,13 @@ const GallerySection = () => {
     if (e.key === "ArrowRight") goToNext();
   };
 
+  const disableImageActions = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+  };
+
   return (
     <>
-      <section id="gallery" className="py-20 bg-secondary/30">
+      <section id="gallery" className="py-20 bg-secondary/30 select-none">
         <div className="container mx-auto px-4">
           {/* Section Header */}
           <div className="text-center mb-12">
@@ -67,8 +77,13 @@ const GallerySection = () => {
               src={flavoraChefLogo}
               alt="Flavora"
               className="h-24 w-auto mx-auto mb-6"
+              onContextMenu={disableImageActions}
+              onDragStart={disableImageActions}
             />
             <p className="text-primary font-medium mb-2">OUR GALLERY</p>
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
+              <span className="text-gradient-gold">Home Made Food</span>
+            </h2>
             <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
               <span className="text-foreground">Our Signature</span>{" "}
               <span className="text-gradient-gold">Dishes</span>
@@ -93,6 +108,7 @@ const GallerySection = () => {
                     alt={image.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
+                  
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                   <div>
@@ -151,6 +167,8 @@ const GallerySection = () => {
               src={galleryImages[currentIndex].src}
               alt={galleryImages[currentIndex].title}
               className="w-full h-auto rounded-2xl shadow-2xl"
+              onContextMenu={disableImageActions}
+              onDragStart={disableImageActions}
             />
             <div className="text-center mt-6 bg-card/80 backdrop-blur-sm rounded-xl p-4">
               <span className="text-primary font-medium text-sm">

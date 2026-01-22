@@ -8,17 +8,23 @@ const Hero = () => {
     window.open("https://wa.me/923208274624", "_blank");
   };
 
+  const disableImageActions = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+  };
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 select-none"
     >
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
           src={heroFood}
           alt="Delicious Pakistani Food"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover select-none pointer-events-none"
+          onContextMenu={disableImageActions}
+          onDragStart={disableImageActions}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background" />
       </div>
@@ -31,7 +37,9 @@ const Hero = () => {
             <img
               src={flavoraChefLogo}
               alt="Flavora"
-              className="h-48 md:h-64 w-auto mx-auto"
+              className="h-48 md:h-64 w-auto mx-auto select-none"
+              onContextMenu={disableImageActions}
+              onDragStart={disableImageActions}
             />
           </div>
 
